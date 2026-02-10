@@ -1,10 +1,11 @@
 import bcrypt from "bcryptjs";
-import { prisma } from "./db";
+import { getPrisma } from "./db";
 
 export async function createUser(emailRaw: string, password: string) {
   const email = emailRaw.trim().toLowerCase();
   const passwordHash = await bcrypt.hash(password, 12);
 
+  const prisma = getPrisma();
   return prisma.user.create({
     data: {
       email,
@@ -16,6 +17,7 @@ export async function createUser(emailRaw: string, password: string) {
 
 export async function verifyUser(emailRaw: string, password: string) {
   const email = emailRaw.trim().toLowerCase();
+  const prisma = getPrisma();
   const user = await prisma.user.findUnique({
     where: { email },
     select: { id: true, email: true, passwordHash: true },

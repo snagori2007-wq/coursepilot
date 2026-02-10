@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+
+export const runtime = "nodejs";
 import { z } from "zod";
 import { createUser } from "@/lib/auth";
 import { getSession } from "@/lib/session";

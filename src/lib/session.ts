@@ -1,4 +1,4 @@
-import { getIronSession, type IronSessionOptions } from "iron-session";
+import { getIronSession, type SessionOptions } from "iron-session";
 import { cookies } from "next/headers";
 
 export type SessionUser = {
@@ -10,7 +10,7 @@ export type SessionData = {
   user?: SessionUser;
 };
 
-const sessionOptions: IronSessionOptions = {
+const sessionOptions: SessionOptions = {
   cookieName: "coursepilot",
   password:
     process.env.SESSION_SECRET ??
