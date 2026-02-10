@@ -1,6 +1,12 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getSession } from "@/lib/session";
+import LogoutButton from "./LogoutButton";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const session = await getSession();
+  if (!session.user) redirect("/login");
+
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-6">
@@ -8,7 +14,7 @@ export default function DashboardPage() {
           <div className="h-9 w-9 rounded-xl bg-zinc-900" aria-hidden />
           <div>
             <div className="text-sm font-semibold">CoursePilot</div>
-            <div className="text-xs text-zinc-500">Dashboard (scaffold)</div>
+            <div className="text-xs text-zinc-500">Signed in as {session.user.email}</div>
           </div>
         </div>
         <nav className="flex items-center gap-2">
@@ -18,12 +24,7 @@ export default function DashboardPage() {
           >
             Home
           </Link>
-          <Link
-            href="/login"
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-semibold hover:bg-zinc-50"
-          >
-            Log in
-          </Link>
+          <LogoutButton />
         </nav>
       </header>
 
@@ -32,7 +33,7 @@ export default function DashboardPage() {
           <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">Due Next (7 days)</h2>
-              <span className="text-xs text-zinc-500">placeholder</span>
+              <span className="text-xs text-zinc-500">coming today</span>
             </div>
             <div className="mt-4 space-y-2 text-sm text-zinc-600">
               <div className="rounded-lg border border-dashed border-zinc-200 p-3">
@@ -44,7 +45,7 @@ export default function DashboardPage() {
           <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">Overdue</h2>
-              <span className="text-xs text-zinc-500">placeholder</span>
+              <span className="text-xs text-zinc-500">coming today</span>
             </div>
             <div className="mt-4 space-y-2 text-sm text-zinc-600">
               <div className="rounded-lg border border-dashed border-zinc-200 p-3">
@@ -56,7 +57,7 @@ export default function DashboardPage() {
           <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">Today’s tasks</h2>
-              <span className="text-xs text-zinc-500">placeholder</span>
+              <span className="text-xs text-zinc-500">coming today</span>
             </div>
             <div className="mt-4 space-y-2 text-sm text-zinc-600">
               <div className="rounded-lg border border-dashed border-zinc-200 p-3">
@@ -96,7 +97,7 @@ export default function DashboardPage() {
             </div>
             <div className="mt-4 space-y-2 text-sm text-zinc-600">
               <div className="rounded-lg border border-dashed border-zinc-200 p-3">
-                Fields will be: title, due date/time, class, status.
+                Fields: title, due date/time, class.
               </div>
             </div>
           </section>

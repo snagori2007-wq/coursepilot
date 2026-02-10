@@ -1,0 +1,28 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { createUser } from "@/lib/auth";
+import { getSession } from "@/lib/session";
+
+const Schema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8).max(72),
+});
+
+export async function POST(req: Request) {
+  try {
+    const body = await req.json();
+    const { email, password } = Schema.parse(body);
+
+    const user = await createUser(email, password);
+
+    const session = await getSession();
+    session.user = { id: user.id, email: user.email };
+    await session.save();
+
+    return NextResponse.json({ ok: true });
+  } catch (err: unknown) {
+    // Unique constraint, validation, etc.
+    const msg = err instanceof Error ? err.message : "Signup failed";
+    return NextResponse.json({ ok: false, error: msg }, { status: 400 });
+  }
+}

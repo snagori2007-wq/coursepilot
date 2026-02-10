@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LoginForm from "./LoginForm";
 
 export default function LoginPage() {
   return (
@@ -11,38 +12,10 @@ export default function LoginPage() {
         <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
           <h1 className="text-2xl font-bold">Log in</h1>
           <p className="mt-2 text-sm text-zinc-600">
-            UI scaffold only (no auth wired yet).
+            Welcome back.
           </p>
 
-          <form className="mt-6 space-y-4">
-            <div>
-              <label className="text-sm font-medium">Email</label>
-              <input
-                className="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-400"
-                placeholder="you@school.edu"
-                type="email"
-                name="email"
-                autoComplete="email"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium">Password</label>
-              <input
-                className="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-400"
-                placeholder="••••••••"
-                type="password"
-                name="password"
-                autoComplete="current-password"
-              />
-            </div>
-
-            <button
-              type="button"
-              className="w-full rounded-lg bg-zinc-900 px-3 py-2 text-sm font-semibold text-white hover:bg-zinc-800"
-            >
-              Log in
-            </button>
-          </form>
+          <LoginForm />
 
           <p className="mt-6 text-sm text-zinc-600">
             New here?{" "}

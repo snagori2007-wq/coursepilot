@@ -1,0 +1,57 @@
+// Prisma schema for CoursePilot MVP (college classes + assignments)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AssignmentStatus {
+  not_started
+  completed
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String       @map("password_hash")
+  createdAt    DateTime     @default(now()) @map("created_at")
+
+  courses      Course[]
+  assignments  Assignment[]
+
+  @@map("users")
+}
+
+model Course {
+  id        String       @id @default(cuid())
+  userId    String       @map("user_id")
+  name      String
+  color     String?
+  createdAt DateTime     @default(now()) @map("created_at")
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+
+  @@index([userId])
+  @@map("courses")
+}
+
+model Assignment {
+  id        String           @id @default(cuid())
+  userId    String           @map("user_id")
+  courseId  String           @map("course_id")
+  title     String
+  dueDate   DateTime         @map("due_date")
+  status    AssignmentStatus @default(not_started)
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([courseId])
+  @@map("assignments")
+}
