@@ -25,7 +25,11 @@ export default function SignupForm() {
 
     const json = await res.json().catch(() => ({}));
     if (!res.ok || !json.ok) {
-      setError(json.error || "Signup failed");
+      const base = json.error || "Signup failed";
+      const dbg = json.debug
+        ? ` [debug dbUrlPrefix=${json.debug.dbUrlPrefix} startsWithPostgres=${json.debug.dbUrlStartsWithPostgres} startsWithPsql=${json.debug.dbUrlStartsWithPsql}]`
+        : "";
+      setError(base + dbg);
       setLoading(false);
       return;
     }
