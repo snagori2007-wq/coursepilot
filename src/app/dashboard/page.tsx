@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import LogoutButton from "./LogoutButton";
+import DashboardClient from "./DashboardClient";
 
 export default async function DashboardPage() {
   const session = await getSession();
@@ -29,79 +30,7 @@ export default async function DashboardPage() {
       </header>
 
       <main className="mx-auto w-full max-w-5xl px-6 pb-16">
-        <div className="grid gap-6 lg:grid-cols-3">
-          <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Due Next (7 days)</h2>
-              <span className="text-xs text-zinc-500">coming today</span>
-            </div>
-            <div className="mt-4 space-y-2 text-sm text-zinc-600">
-              <div className="rounded-lg border border-dashed border-zinc-200 p-3">
-                No assignments yet.
-              </div>
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Overdue</h2>
-              <span className="text-xs text-zinc-500">coming today</span>
-            </div>
-            <div className="mt-4 space-y-2 text-sm text-zinc-600">
-              <div className="rounded-lg border border-dashed border-zinc-200 p-3">
-                Nothing overdue.
-              </div>
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Today’s tasks</h2>
-              <span className="text-xs text-zinc-500">coming today</span>
-            </div>
-            <div className="mt-4 space-y-2 text-sm text-zinc-600">
-              <div className="rounded-lg border border-dashed border-zinc-200 p-3">
-                Add classes and assignments to see your plan for today.
-              </div>
-            </div>
-          </section>
-        </div>
-
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Classes</h2>
-              <button
-                className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
-                type="button"
-              >
-                + Add class
-              </button>
-            </div>
-            <div className="mt-4 space-y-2 text-sm text-zinc-600">
-              <div className="rounded-lg border border-dashed border-zinc-200 p-3">
-                Example: CS101, Psych 201, Chem Lab
-              </div>
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Assignments</h2>
-              <button
-                className="rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
-                type="button"
-              >
-                + Add assignment
-              </button>
-            </div>
-            <div className="mt-4 space-y-2 text-sm text-zinc-600">
-              <div className="rounded-lg border border-dashed border-zinc-200 p-3">
-                Fields: title, due date/time, class.
-              </div>
-            </div>
-          </section>
-        </div>
+        <DashboardClient />
       </main>
     </div>
   );
